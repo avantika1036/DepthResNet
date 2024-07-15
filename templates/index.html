@@ -8,18 +8,28 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-  <h1>Project: DepthResNet</h1>
-  <br>
-  <h3>
-    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Non illum harum ad maxime totam fuga architecto facere iste laborum rerum explicabo odit quis possimus aliquid, ea distinctio libero expedita soluta.
-  </h3>
+  <header>
+    <h1>Project: DepthResNet</h1>
+  </header>
+  <nav>
+    <a href="">Home</a>
+    <a href="">About</a>
+    <a href="">Models</a>
+  </nav>
+  <div class='flex_container'>
+    <div class="flex_item" id="1">
+    <h3>
+    This is a learning project to learn about Deep Learning for image classification also exploring different models of it like ResNet50 and KNN i.e. K nearest neighbour. For this project dataset of polyps is used. The input image's classification will be done and the classified name will be returned.
+    </h3>
+  </div>
+  </div>
   <div class="app">
 
     <div class="form-section">
 
-      <form action="/uploads" method="post" enctype="multipart/form-data">
+      <form action="/predict" method="POST" enctype="multipart/form-data">
         <input type="file" name="file">
-        <input type="submit" value="Upload">
+        <input type="submit" value="Predict">
       </form>
 
     </div>
