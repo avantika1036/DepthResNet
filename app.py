@@ -9,8 +9,8 @@ from PIL import Image
 app = Flask(__name__)
 
 models = {
-    "resnet": load_model('models/polypnet_model_updated.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
-    "knn": load_model('models/knn.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization})
+    "resnet": load_model('polypnet_model_updated.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
+    "knn": load_model('knn.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization})
 }
 
 classes = ['dyed-lifted-polyps', 'dyed-resection-margins', 'esophagitis', 'normal-cecum', 
