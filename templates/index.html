@@ -11,30 +11,37 @@
     <h1>Project: DepthResNet</h1>
   </header>
   <nav>
+<<<<<<< HEAD
     <a class="nav_button" href="">Home</a>
     <a class="nav_button" href="about">About</a>
     <a class="nav_button" href="models">Models</a>
     <a class="nav_button" href="login">Login</a>
+=======
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/models">Models</a>
+>>>>>>> 4b0fe076b452f32b3a8f28e41168e93c284d2a6a
   </nav>
   <div class='flex_container'>
     <div class="flex_item" id="1">
-    <h3>
-    This is a learning project to learn about Deep Learning for image classification also exploring different models of it like ResNet50 and KNN i.e. K nearest neighbour. For this project dataset of polyps is used. The input image's classification will be done and the classified name will be returned.
-    </h3>
-  </div>
+      <h3>
+        This is a learning project to explore Deep Learning for image classification using different models like ResNet50 and KNN. For this project, a dataset of polyps is used. The input image's classification will be performed, and the predictions will be returned.
+      </h3>
+    </div>
   </div>
   <div class="app">
-
     <div class="form-section">
-
       <form action="/predict" method="POST" enctype="multipart/form-data">
-        <input type="file" name="file">
+        <input type="file" name="file" required>
+        <select name="model" required>
+          <option value="resnet">ResNet</option>
+          <option value="knn">KNN</option>
+        </select>
         <input type="submit" value="Predict">
       </form>
-
     </div>
-
   </div>
 </body>
-
 </html>
+
+

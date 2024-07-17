@@ -1,38 +1,32 @@
-from keras.models import load_model
-
-class_names = ['dyed-lifted-polyps', 'dyed-resection-margins', 'esophagitis', 'normal-cecum', 'normal-pylorus', 'normal-z-line', 'polyps', 'ulcerative-colitis']
-from keras.applications import ResNet50
+from flask import Flask, request, render_template, jsonify
+import tensorflow as tf
+from tensorflow.keras.models import load_model
+from tensorflow.keras.preprocessing.image import img_to_array
+from tensorflow.keras.applications.resnet50 import preprocess_input
 import numpy as np
-import cv2
-import pandas as pd
-resnet = ResNet50(weights='imagenet', pooling='avg')
-
-resnet.save('polypnet_model.h5')
-resnet = load_model('polypnet_model.h5')
-resnet.make_predict_function()
-
-from flask import Flask, render_template, request
+from PIL import Image
 
 app = Flask(__name__)
 
-# MODEL_PATH = 'polypnet_model.h5'
-# 
-# model = load_model(MODEL_PATH)
-# model._make_predict_function()
+models = {
+    "resnet": load_model('polypnet_model_updated.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
+    "knn": load_model('knn.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization})
+}
 
-# from keras.applications.resnet50 import ResNet50
-# model = ResNet50(weights = 'imagenet')
-# model.save('')
+classes = ['dyed-lifted-polyps', 'dyed-resection-margins', 'esophagitis', 'normal-cecum', 
+           'normal-pylorus', 'normal-z-line', 'polyps', 'ulcerative-colitis']
 
-# def model_predict(img_path, model):
-    # img = image.load_img(img_path, target_size = (256, 256))
-    # 
-    # x = image.img_to_array(img)
-    # x = np.expand(x, axis =0)
-    # x = preprocess_input(x, mode='caffe')
-    # preds = model_predict(x)
-    # return preds
+def read_imagefile(file) -> Image.Image:
+    return Image.open(file)
 
+def predict(image: Image.Image, model):
+    img = image.resize((256, 256))
+    x = img_to_array(img)
+    x = np.expand_dims(x, axis=0)
+    x = preprocess_input(x)
+    preds = model.predict(x)[0]
+    preds = preds.astype(float)
+    return dict(zip(classes, preds))
 
 @app.route('/')
 def index():
@@ -51,27 +45,24 @@ def login():
     return render_template('login.html')
 
 @app.route('/predict', methods=['POST'])
-def predict():
+def predict_image():
     file = request.files['file']
+    model_name = request.form['model']
+    img = read_imagefile(file)
+    model = models.get(model_name)
 
-    #file.save(f'uploads/{file.filename}')
-    file.save("img.jpg")
-    image = cv2.imread("img.jpg")
-    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    image = cv2.resize(image, (224, 224))
-    #image = np.reshape(image, (1, 1, 224, 224, 3))
-    image = np.expand_dims(image, axis=0)
-    pred = resnet.predict(image)
-    output = class_names[np.argmax(pred)]
+    if not model:
+        return jsonify({"error": "Model not found"}), 400
 
-    # preds = model_predict(file, model)
-# 
-    # pred_class = decode_predictions(preds, top =1)
-    # result = str(pred_class)
-    # return result
+    predictions = predict(img, model)
+    return render_template('result.html', predictions=predictions)
 
-    return  f'Prediction: {{output}}'
+if __name__ == "__main__":
+    app.run(debug=True, port=5002)
 
+<<<<<<< HEAD
 
 if __name__ == '__main__':
     app.run(debug=True)
+=======
+>>>>>>> 4b0fe076b452f32b3a8f28e41168e93c284d2a6a
