@@ -60,9 +60,6 @@ def predict_image():
 if __name__ == "__main__":
     app.run(debug=True, port=5002)
 
-<<<<<<< HEAD
 
 if __name__ == '__main__':
     app.run(debug=True)
-=======
->>>>>>> 4b0fe076b452f32b3a8f28e41168e93c284d2a6a
