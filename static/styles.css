@@ -123,9 +123,9 @@
     box-shadow: inset 0 -25px 25px black;
   }
 
-  nav:hover{
+  .nav_button:hover{
     color: white;
-    background-color: black;
+    background-color: gray;
   }
 
   @media screen and (max-width: 1200px) {
