@@ -4,33 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DepthResNet</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header>
-    <h1>Project: DepthResNet</h1>
-  </header>
+    <h1 class="title">Project: DepthResNet</h1>
   <nav>
-<<<<<<< HEAD
-    <a class="nav_button" href="">Home</a>
-    <a class="nav_button" href="about">About</a>
-    <a class="nav_button" href="models">Models</a>
-    <a class="nav_button" href="login">Login</a>
-=======
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/models">Models</a>
->>>>>>> 4b0fe076b452f32b3a8f28e41168e93c284d2a6a
+    <a class="nav_bar" href="/">Home</a>
+    <a class="nav_bar" href="about">About</a>
+    <a class="nav_bar" href="models">Models</a>
+    <button class="login_button"><a href="login">Login</a></button> 
   </nav>
-  <div class='flex_container'>
-    <div class="flex_item" id="1">
-      <h3>
-        This is a learning project to explore Deep Learning for image classification using different models like ResNet50 and KNN. For this project, a dataset of polyps is used. The input image's classification will be performed, and the predictions will be returned.
-      </h3>
+</header>
+  <div class='flex_container' id="container1">
+    <section>
+    <div class='subhead'><h1>What is this project about?</h1></div>
+    <div class="flex_item">
+      <h2>
+        This is a learning project to explore Deep Learning for image classification using different models like ResNet50, KNN Algorithm i.e. K Nearest Neighbour and PCA i.e Principal Component Analysis. For the purpose of image classification, a dataset of eight different types of polyps is used. The input image's classification will be performed, and the predictions will be returned.
+      </h2>
+    </div>
+    <div class="btn"><button class="try_now"><a href="/predict">Try now</a></button></div>
+    <div class="flex_container" id="container2">
+    <div class="subhead"><h1>How to use?</h1></div>
+      <div class="flex_item" id="item1">
+        <img src="static/polyp_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
+        <h2>
+          Step 1:<br>
+          Upload the image of the polyp which you want to be classified into by selecting model you want to proceed with.
+        </h2>
+      </div>
+      <div class="flex_item" id="item2">
+        <img src="static/resnet_prediction_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
+        <h2>
+          Step 2:<br>
+          Choose the model of classification amongst ResNet50, KNN (K Nearest Neighbour) and PCA (Principal Component Analysis);
+          hence get the prediction results.
+        </h2>
+      </div>
+    </div>
+    <div class="subhead"><h1>Want to know about models?</h1></div>
+    <div class="flex_container" id="container3">
+      <div class="flex_item"><h3>ResNet50 Model</h3>Content</div>
+      <div class="flex_item"><h3>KNN Model</h3>Content</div>
+      <div class="flex_item"><h3>PCA Model</h3>Content</div>
     </div>
   </div>
+  </section>
+  <br>
+  
   <div class="app">
-    <div class="form-section">
+    <!-- <div class="form-section">
       <form action="/predict" method="POST" enctype="multipart/form-data">
         <input type="file" name="file" required>
         <select name="model" required>
@@ -39,7 +63,7 @@
         </select>
         <input type="submit" value="Predict">
       </form>
-    </div>
+    </div> -->
   </div>
 </body>
 </html>
