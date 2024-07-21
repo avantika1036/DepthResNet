@@ -55,6 +55,7 @@ def predict_image():
         if not model:
             return jsonify({"error": "Model not found"}), 400
 
+<<<<<<< HEAD
         predictions = predict(img, model)
         return render_template('result.html', predictions=predictions)
     else:
@@ -62,3 +63,14 @@ def predict_image():
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+=======
+    predictions = predict(img, model)
+    return render_template('result.html', predictions=predictions)
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5002)
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
+>>>>>>> 9c267f9db7cd18dddb7732645abda2227ea62d5c
