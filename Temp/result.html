@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DepthResNet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .form-section select {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .form-section input[type="submit"] {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .form-section input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .prediction-results {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .prediction-results ul {
+      font-size: 24px;
+      color: red;
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .prediction-results li {
+      text-align-last: justify;
+      border: 3px solid white;
+      margin: auto;
+      font-size: 24px;
+      color: yellow;
+      padding: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Project: DepthResNet</h1>
+  </header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/models">Models</a>
+  </nav>
+  <div class='flex_container'>
+    <div class="flex_item" id="1">
+      <h3>
+        This is a learning project to explore Deep Learning for image classification using different models like ResNet50 and RandomForest with PCA. For this project, a dataset of polyps is used. The input image's classification will be performed, and the Predictions will be returned.
+      </h3>
+    </div>
+  </div>
+  <div class="app">
+    <div class="prediction-results">
+      <h2>Predictions:</h2>
+      <ul>
+        {% if model_name == "pca" %}
+          <li>Predicted Class: {{ predictions.Prediction }}</li>
+        {% else %}
+          {% for class_name, score in predictions.items() %}
+            <li>{{ class_name }}: {{ "%.2f"|format(score) }}</li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
