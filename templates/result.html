@@ -79,9 +79,13 @@ color: yellow;
         <div class="prediction-results">
       <h2>Predictions:</h2>
       <ul>
-        {% for class_name, score in predictions.items() %}
-          <li>{{ class_name }}: {{ "%.2f"|format(score) }}</li>
-        {% endfor %}
+        {% if model_name == "pca" %}
+          <li>Predicted Class: {{ predictions.Prediction }}</li>
+        {% else %}
+          {% for class_name, score in predictions.items() %}
+            <li>{{ class_name }}: {{ "%.2f"|format(score) }}</li>
+          {% endfor %}
+        {% endif %}
       </ul>
     </div>
   </div>

@@ -4,37 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DepthResNet</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header>
-    <h1>Project: DepthResNet</h1>
-  </header>
+    <h1 class="title">Project: DepthResNet</h1>
   <nav>
-    <a class="nav_button" href="">Home</a>
-    <a class="nav_button" href="about">About</a>
-    <a class="nav_button" href="models">Models</a>
-    <a class="nav_button" href="login">Login</a>
+    <a class="nav_bar" href="/">Home</a>
+    <a class="nav_bar" href="about">About</a>
+    <a class="nav_bar" href="models">Models</a>
+    <button class="login_button"><a href="login">Login</a></button>
   </nav>
-  <div class='flex_container'>
-    <div class="flex_item" id="1">
-      <h3>
-        This is a learning project to explore Deep Learning for image classification using different models like ResNet50 and KNN. For this project, a dataset of polyps is used. The input image's classification will be performed, and the predictions will be returned.
-      </h3>
-    </div>
-  </div>
+  </header>
+  <div class="flex-container">
   <div class="app">
     <div class="form-section">
       <form action="predict" method="POST" enctype="multipart/form-data">
         <input type="file" name="file" required>
         <select name="model" required>
+          <option value="">--Choose Model--</option>
           <option value="resnet">ResNet</option>
           <option value="knn">KNN</option>
+          <option value="pca">PCA</option>
         </select>
+        <br>
         <input type="submit" value="Predict">
       </form>
     </div>
+    
   </div>
+</div>
 </body>
 </html>
 
