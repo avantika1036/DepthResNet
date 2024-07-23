@@ -5,13 +5,28 @@ from tensorflow.keras.preprocessing.image import img_to_array
 from tensorflow.keras.applications.resnet50 import preprocess_input
 import numpy as np
 from PIL import Image
+import pickle
 
 app = Flask(__name__)
 
-models_dict = {
-    "resnet": load_model('polypnet_model_updated.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
-    "knn": load_model('knn.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization})
-}
+try:
+    models_dict = {
+        "resnet": load_model('polypnet_model_updated.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
+        "knn": load_model('knn.h5', custom_objects={'BatchNormalization': tf.keras.layers.BatchNormalization}),
+        "rf": pickle.load(open('rf_model.pkl', 'rb'))  
+    }
+except OSError as e:
+    print(f"Error loading model: {e}")
+    models_dict = {}
+
+try:
+    with open('pca_model.pkl', 'rb') as f:
+        pca_model = pickle.load(f)
+except OSError as e:
+    print(f"Error loading PCA model: {e}")
+    pca_model = None
+
+
 
 classes = ['dyed-lifted-polyps', 'dyed-resection-margins', 'esophagitis', 'normal-cecum', 
            'normal-pylorus', 'normal-z-line', 'polyps', 'ulcerative-colitis']
@@ -27,6 +42,16 @@ def predict(image: Image.Image, model):
     preds = model.predict(x)[0]
     preds = preds.astype(float)
     return dict(zip(classes, preds))
+
+def predict_pca(image: Image.Image, pca_model, rf_model):
+    img = image.resize((32, 32))  
+    x = img_to_array(img)
+    x = x.flatten() 
+    x = np.expand_dims(x, axis=0)
+    x_pca = pca_model.transform(x)  
+    prediction = rf_model.predict(x_pca) 
+    predicted_class = classes[prediction[0]]
+    return {"Prediction": predicted_class}
 
 @app.route('/')
 def index():
@@ -50,13 +75,16 @@ def predict_image():
         file = request.files['file']
         model_name = request.form['model']
         img = read_imagefile(file)
-        model = models_dict.get(model_name)
 
-        if not model:
-            return jsonify({"error": "Model not found"}), 400
+        if model_name == "pca" and pca_model and 'rf' in models_dict:
+            predictions = predict_pca(img, pca_model, models_dict['rf'])
+        else:
+            model = models_dict.get(model_name)
+            if not model:
+                return jsonify({"error": "Model not found"}), 400
 
-        predictions = predict(img, model)
-        return render_template('result.html', predictions=predictions)
+            predictions = predict(img, model)
+        return render_template('result.html', predictions=predictions, model_name=model_name)
     else:
         return render_template('predict.html')
 
