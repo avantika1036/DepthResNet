@@ -12,7 +12,7 @@
     align-items: center;
     font-size: 22px;
     line-height: 1.5;
-    color: yellow;
+    color: white;
     background: url(https://th.bing.com/th/id/OIP.fzjbV4J1dSGGO9ANlVHfmAAAAA?rs=1&pid=ImgDetMain);
     background-repeat: no-repeat;
     background-size:cover;
@@ -61,7 +61,7 @@
     border-radius: 10px;
     margin-top: 20px;
     cursor: pointer;
-    background-color: yellow;
+    background-color: white;
   }
 
   .btn:hover{
@@ -71,4 +71,18 @@
 
   .register .register-link{
     color: white;
+  }
+
+
+  .alert-box{
+    position: absolute;
+    top: -25%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 90%;
+    height: auto;
+    width: 25%;
+    padding: 10px;
+    background: white;
+    color: black;
   }
