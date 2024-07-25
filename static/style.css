@@ -175,7 +175,6 @@ section{
     padding-right: 50px;
     padding-bottom: 200px;
     margin-top: 150px;
-    background-color: aqua;
     background-size: cover;
   }
   
@@ -189,7 +188,7 @@ section{
     display: flex;
     flex-direction: row;
     padding: 50px 150px 150px 150px;
-    background: aqua;
+    background: url(https://th.bing.com/th/id/OIP.fzjbV4J1dSGGO9ANlVHfmAAAAA?rs=1&pid=ImgDetMain);
     background-size: cover;
     width: 100%; */
   }
@@ -282,8 +281,9 @@ section{
   border-radius: 5px;
   padding: 0px 5px 0px 5px;
   /* margin: auto; */
-  font-size: 24px;
-  color: black;
+  font-size: 30px;
+  font-weight: large;
+  color: yellow;
   padding: 5px 0;
   }
 
