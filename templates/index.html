@@ -13,7 +13,7 @@
     <a class="nav_bar" href="/">Home</a>
     <a class="nav_bar" href="about">About</a>
     <a class="nav_bar" href="models">Models</a>
-    <button class="login_button"><a href="login">Login</a></button> 
+    <button class="login_button"><a href="login">Sign In</a></button> 
   </nav>
 </header>
   <div class='flex_container' id="container1">
@@ -28,14 +28,14 @@
     <div class="flex_container" id="container2">
     <div class="subhead"><h1><br>How to use?</h1></div>
       <div class="flex_item" id="item1">
-        <img src="static/polyp_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
+        <img src="static/images/polyp_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
         <h2>
           Step 1:<br>
           Upload the image of the polyp which you want to be classified into by selecting model you want to proceed with.
         </h2>
       </div>
       <div class="flex_item" id="item2">
-        <img src="static/resnet_prediction_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
+        <img src="static/images/resnet_prediction_img.jpg" alt="Example image of polyp" style="float:right; height: 30vh;">
         <h2>
           Step 2:<br>
           Choose the model of classification amongst ResNet50, KNN (K Nearest Neighbour) and PCA (Principal Component Analysis);
@@ -51,8 +51,10 @@
     </div>
   </div> -->
   </section>
+  <footer class="footer">
+    <p>&COPY; 2024 Project: DepthResNet | Neural Netizens</p>
+  </footer>
 </body>
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </html>
 
 
