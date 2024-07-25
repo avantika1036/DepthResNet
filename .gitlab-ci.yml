@@ -29,5 +29,5 @@ deploy:
     - ssh $SERVER_USER@$SERVER_IP 'cd /home/avantika_pandey/avantika_linux/webootcamp/Project/polypnet/app.py && pip install -r requirements.txt && python app.py'
   environment:
     name: production
-    url: http://$SERVER_IP:<port>
+    url: http://$SERVER_IP:5000
 
