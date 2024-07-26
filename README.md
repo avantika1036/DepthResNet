@@ -24,5 +24,16 @@
 <p>Vaishnavi K </p>
 
 ## CLI usage
+<p>How to install this package:</p>
 `pip install .`
+
+<p>To get the prediction:</p>
+`polypsnet -i imagesource.jpg -M model_name [--c] [--g] [--json]`
+ <p>Options:</p>
+ `-i, --image`: Path to the image file
+`-M, --model`: Model name (resnet, knn, pca)
+`--c`: Show confusion matrix
+`--g`: Show accuracy graph
+`--json`: Save the result to a JSON file
+
 
