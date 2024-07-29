@@ -11,15 +11,24 @@
         <h1><span>Want to know about Models?</span></h1>
     </header>
     <div class="flex-container">
-        <div class="flex-item"><h3>ResNet50 Model</h3>
-            <img src="static/images/resnet_graph.jpg" alt="resnet_graph" style="height: 50vh; padding: 10px 10px 10px 10px; float: right; padding: 20px;">   
-            Content</div>
-        <div class="flex-item"><h3>KNN Algorithm</h3>
+        <div class="flex-item"><h2>ResNet50 Model</h2><br>
+            <img src="static/images/resnet_graph.jpg" alt="resnet_graph" style="height: 50vh; padding: 10px 10px 10px 10px; float: right; padding: 20px;">
+            <h3>What?</h3> ResNet is a deep learning architecture for image recognition.<br>
+            <h3>How?</h3> Instead of learning a direct mapping from input to output, ResNet learns the residual (difference) between the input and the output. This means the network learns what changes to make to the input to get the correct output.<br>
+            <h3>Why?</h3> It has high accuracy on image classification tasks and can handle complex image features.</div>
+        <div class="flex-item"><h2>KNN Algorithm</h2><br>
             <img src="static/images/knn_graph.jpg" alt="knn_graph" style="height: 50vh; padding: 10px 10px 10px 10px; float: right; padding: 20px;">
-            Content</div>
-        <div class="flex-item"><h3>PCA with Random Forest Classifier Algorithm</h3>
+            <h3>What?</h3> KNN is a simple classification algorithm.<br>
+            <h3>How?</h3> It predicts a new data point’s label based on its nearest neighbors (K closest points) in the training data.<br>
+            <h3>Example:</h3> If most neighbors like cricket, we predict the new person also likes cricket.</div>
+        <div class="flex-item"><h2>PCA with Random Forest Classifier Algorithm</h2><br>
             <img src="static/images/pca_graph.jpg" alt="pca_graph" style="height: 50vh; padding: 10px 10px 10px 10px; float: right; padding: 20px;">
-            Content</div>
+            <h3>Dimensionality Reduction with PCA:</h3>
+            Reduce the number of features while retaining the most important information. This step can help in reducing noise and computational cost.<br>
+            PCA can help to visualize high-dimensional data in lower dimensions, making it easier to understand and interpret.<br>
+            <h3>Classification with Random Forest:</h3>
+            Use the reduced-dimensionality data from PCA as input to the Random Forest classifier.<br>
+            The Random Forest classifier can then leverage the most significant features extracted by PCA to build robust decision trees.</div>
     </div>
 </body>
 </html>
