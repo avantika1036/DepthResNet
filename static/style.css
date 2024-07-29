@@ -3,6 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-size: cover;
 }
 
 body{
@@ -188,9 +189,10 @@ section{
     display: flex;
     flex-direction: row;
     padding: 50px 150px 150px 150px;
-    background: url(https://th.bing.com/th/id/OIP.fzjbV4J1dSGGO9ANlVHfmAAAAA?rs=1&pid=ImgDetMain);
-    background-size: cover;
-    width: 100%; */
+    background-image: url('/static/images/bg.jpg');
+    /background: url(https://th.bing.com/th/id/OIP.fzjbV4J1dSGGO9ANlVHfmAAAAA?rs=1&pid=ImgDetMain);/
+    background-size:cover;
+    width: 100%;
   }
 
   .flex-item{
@@ -297,7 +299,6 @@ section{
       padding-right: 15px;
       padding-bottom: 15px;
       width: 100%;
-    }
-    
-  }
-  
+    }
+    
+  }
